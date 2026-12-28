@@ -1,13 +1,12 @@
 import studentmanage as sm 
 
 # Learning Git version control
-
+    
 def main():
     manage = sm.StudentManager()
     is_running = True
     while is_running:
-        try:
-            choice = input("\n ------ Students Data ------\n"
+        choice = input("\n ------ Students Data ------\n"
                         "\nEnter your Choice:\n"
                         "1. New Students\n"
                         "2. Student Details\n"
@@ -15,12 +14,11 @@ def main():
                         "4. Marks updating\n"
                         "5. Exit\n")
             
-            if not choice.isdigit() or choice not in ['1','2','3','4','5'] :
+        if not choice.isdigit() or choice not in ['1','2','3','4','5'] :
 
                 print(f"\nEnter valid numbeer! {choice}❌")
                 continue
-        except Exception as e:
-            print(f'Exception is {e}')
+        
         if choice == '1':
 
             try:
@@ -33,26 +31,32 @@ def main():
                         break
                     # except Exception as e:
                     #     print(f"Exception is {e}")
-                    except TypeError:
-                        pass
+                    except TypeError as e:
+                        print(f"{e}")
                     except ValueError:
-                        print("dugk")
+                        print("Please Enter a string! ")
                 
                 while True:
                     try:
                         roll_no = int(input("Enter Your roll no: "))
-                        break
+                        if roll_no > 0:
+                            break
+                        print("Roll number must be a positive integer.")
                     except ValueError:
                         print(f"\nWrong  ⚠️  roll_no  ⚠️")
                         print("\nPlease Enter Valid roll_no\n")
-                section = input("Enter Your Section: ")
-
+                section = input("Enter Your Section: ").strip()
+                if not section:
+                    print("Section cannot be empty.")
+                    continue
                 while True:
                     try:
                         marks = float(input("Enter marks: "))
-                        break
+                        if 0 <= marks <= 100:
+                            break
+                        print("Marks must be between 0 and 100.")
                     except ValueError:
-                        print(f"\ninvalid marks\n")
+                        print("invalid marks")
         
                 
                 
@@ -65,23 +69,22 @@ def main():
             #     print(f'Excedptioon is {e}')
             else:
                 result = manage.add_student(name,roll_no,section,marks)
+                
                 if result:
                     print("Student added successfully!")
                 else:
-                    print("Already exists.")
+                    print("Unable to add student.")
 
         elif choice == '2':
             
             while True:
                 try:
                     roll_no = int(input("Enter Roll Number: "))
-                    break
+                    if 0  < roll_no:
+                        break
+                    print("Roll number must be a positive integer.")
                 except ValueError:
                     print("Invalid ⚠️ roll_no ⚠️")
-                except TypeError:
-                    pass
-                except Exception as e:
-                    print(f"Exception is {e} ")
             
             result = manage.search_student(roll_no)
             if result:
@@ -91,16 +94,15 @@ def main():
             
 
         elif choice == '3':
-            try:
                 while True:
                     try:
                         roll_no = int(input("\nEnter Roll Number: "))
-                        break
+                        if roll_no > 0:
+                            break
+                        print("Roll number must be a positive integer.")
                     except ValueError:
                         print("Please Enter a value!")
-            except Exception as e:
-                print(f'Exception is {e}')
-            else:    
+                
                 result = manage.delete_student(roll_no)
                 if result:
                     print("Student deleted successfully!")
@@ -113,9 +115,14 @@ def main():
                 try:
                     step = 'roll_no'
                     roll_no = int(input("Enter roll_no: "))
+                    if roll_no <= 0:
+                        print("Roll number must be a positive integer.")
+                        continue
                     step = 'marks'
                     marks = float(input("Enter marks to change: "))
-                    break
+                    if 0 <= marks <= 100:
+                        break
+                    print("Marks must be between 0 and 100.")
                 except ValueError:
                     if step == 'roll_no':
                         print("This not a valid roll_no  ")

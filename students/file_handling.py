@@ -17,15 +17,13 @@ def load_data():
         new_data = []
         return new_data
     
-    except FileNotFoundError:
-        print("File is not available")
-        return []
-    
     except Exception as e:
         print(f"Exception is {e}")
         return []
     
 def save_data(new_file):
-        
+    try:
         with open(file_name,"w",encoding="utf-8") as f:
-            json.dump(new_file,f)
+            json.dump(new_file,f, indent=4)
+    except OSError as e:
+        print(f"File saving failed: {e}")
