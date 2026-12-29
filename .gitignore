@@ -1,4 +1,5 @@
-student_records.json
 __pycache__/
 *.pyc
-.vscode/
+.venv/
+students/Student_Records.json
+students/Student_Records.json.tmp
